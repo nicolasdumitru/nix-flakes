@@ -1,0 +1,17 @@
+# The default recipe is always the first recipe in the justfile
+
+# The recipe to run when just is invoked without a recipe
+default: list
+
+# List available recipes
+list:
+    @just --list
+
+# Update the lockfile and commit it
+update:
+    nix flake update --commit-lock-file
+
+# Format all Nix files
+format:
+    nixfmt $(fd '\.nix$' --full-path "$(git rev-parse --show-toplevel)")
+alias fmt := format
